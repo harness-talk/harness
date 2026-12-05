@@ -14,12 +14,16 @@ const RATE_HEADERS = {
   "RateLimit-Limit": "600",
 };
 
+// Vercel's edge ignores plain max-age on function responses; it only caches with
+// s-maxage or a CDN-specific header. Deploys purge the CDN, so long lifetimes are safe.
+const cdnCache = (cache: string) => ({ "Cache-Control": cache, "Vercel-CDN-Cache-Control": cache });
+
 export function ok(body: unknown, init: { cache?: string; etag?: string; headers?: Record<string, string> } = {}) {
   const c = corpus();
   return Response.json(body, {
     status: 200,
     headers: {
-      "Cache-Control": init.cache ?? IMMUTABLE_CACHE,
+      ...cdnCache(init.cache ?? IMMUTABLE_CACHE),
       "X-Harness-Api-Version": API_VERSION,
       "X-Harness-Corpus": c.source,
       "X-Harness-Root": c.merkleRoot,
@@ -72,7 +76,7 @@ export function problem(code: ProblemCode, detail: string, extra: Record<string,
       status,
       headers: {
         "Content-Type": "application/problem+json",
-        "Cache-Control": "public, max-age=3600",
+        ...cdnCache("public, max-age=3600"),
         "Access-Control-Allow-Origin": "*",
         "X-Harness-Api-Version": API_VERSION,
       },
