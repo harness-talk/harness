@@ -9,4 +9,5 @@ conformance/target/
 __pycache__/
 .next/
 .env*.local
+.cache/
 .DS_Store
