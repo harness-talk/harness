@@ -95,7 +95,9 @@ jobs:
 
   harness-python:
     name: Harness package · Python ${{ matrix.python }}
-    runs-on: ubuntu-latest
+    # The client promises Python 3.9+, and setup-python publishes no 3.9 build for
+    # Ubuntu 26.04 (now ubuntu-latest). 24.04 still has every version in the matrix.
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     strategy:
       fail-fast: false
