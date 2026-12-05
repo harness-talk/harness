@@ -56,6 +56,28 @@ const checks = [
   { path: "/api/v1/verses/NOPE.99.99", status: [400, 404], type: "json" },
 ];
 
+// Protected previews answer every path with Vercel's login page, which would read as
+// 15 broken endpoints. Detect that wall first and report it as what it is.
+async function behindVercelLogin() {
+  const r = await fetch(base + "/api/v1/books", { headers, redirect: "manual", signal: AbortSignal.timeout(20_000) });
+  if (r.ok && (r.headers.get("content-type") || "").includes("json")) return false;
+  const location = r.headers.get("location") || "";
+  const body = r.status >= 300 && r.status < 400 && !location ? "" : await r.text().catch(() => "");
+  return [401, 403].includes(r.status) || /vercel\.com\/(sso|login)/.test(location) || /Vercel Authentication/i.test(body);
+}
+
+if (await behindVercelLogin()) {
+  if (bypass) {
+    console.log(`${base} is behind Vercel Deployment Protection and rejected VERCEL_AUTOMATION_BYPASS_SECRET.`);
+    if (process.env.GITHUB_ACTIONS) console.log("::error title=Health check::Protection bypass secret was rejected - regenerate it in Vercel and update the repo secret");
+    process.exit(1);
+  }
+  const msg = `Skipped: ${base} is behind Vercel Deployment Protection. Add the VERCEL_AUTOMATION_BYPASS_SECRET repo secret to check previews.`;
+  console.log(msg);
+  if (process.env.GITHUB_ACTIONS) console.log(`::warning title=Health check skipped::${msg}`);
+  process.exit(0);
+}
+
 let failed = 0;
 console.log(`Health check: ${base}\n`);
 
