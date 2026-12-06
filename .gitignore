@@ -9,4 +9,8 @@ conformance/target/
 __pycache__/
 .next/
 .env*.local
+.cache/
 .DS_Store
+
+# local OCR drafts of the 1560 (unreviewed, never served)
+data/geneva-1560/_staging/**/local-leaf-*.json
