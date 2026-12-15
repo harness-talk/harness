@@ -26,8 +26,10 @@ export function OriginalsToggle({
   const [on, setOn] = useState(false);
 
   useEffect(() => {
-    setOn(window.localStorage.getItem(key) === "1");
-  }, [key]);
+    // A shared link like ?show=geneva-1560,geneva-notes opens the chapter with those layers on.
+    const shown = new URLSearchParams(window.location.search).get("show")?.split(",") ?? [];
+    setOn(shown.includes(layer) || window.localStorage.getItem(key) === "1");
+  }, [key, layer]);
 
   useEffect(() => {
     const el = document.getElementById(readerId);

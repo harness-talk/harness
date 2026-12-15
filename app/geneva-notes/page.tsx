@@ -5,6 +5,8 @@ import { DocShell, DOCS_CONTENTS } from "@/components/docs/doc-shell";
 import { StatusBadge } from "@/components/site/status-badge";
 import { SITE_URL } from "@/lib/bible/sources";
 import { iiifImage, facsimileInfo } from "@/lib/bible/facsimile";
+import { genevaCoverage } from "@/lib/bible/geneva-coverage";
+import { GenevaIndex } from "@/components/history/geneva-index";
 
 export const metadata: Metadata = {
   title: "The Geneva notes — who wrote them, and why they mattered",
@@ -19,6 +21,7 @@ export const metadata: Metadata = {
 };
 
 const TOC = [
+  { id: "read", label: "Read the 1560" },
   { id: "exiles", label: "The exiles who wrote it" },
   { id: "revolutionary", label: "Why it was revolutionary" },
   { id: "notes", label: "The notes, and their bite" },
@@ -43,6 +46,7 @@ export default function GenevaNotesPage() {
   const fax = facsimileInfo();
   // A verified, visually rich leaf: Genesis 2-3 with the map of Eden (leaf 8).
   const heroLeaf = 8;
+  const coverage = genevaCoverage();
   const hero = iiifImage(heroLeaf, 900);
 
   return (
@@ -90,6 +94,16 @@ export default function GenevaNotesPage() {
             </a>
           </figcaption>
         </figure>
+
+        <section id="read" className="doc-prose">
+          <h2>Read the 1560 — what is transcribed so far</h2>
+          <p>
+            Every chapter below has been read off the 1560 pages by hand. Tap one to open it in the reader with the 1560
+            text and its notes already showing. Chapters not listed still have their real page, in the reader&apos;s
+            &ldquo;Compare the 1560 page&rdquo; button.
+          </p>
+          <GenevaIndex books={coverage} />
+        </section>
 
         <section id="exiles" className="doc-prose">
           <h2>The exiles who wrote it</h2>
