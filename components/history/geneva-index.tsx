@@ -22,7 +22,7 @@ function describe(name: string, c: GenevaChapterCoverage) {
 export function GenevaIndex({ books }: { books: GenevaBookCoverage[] }) {
   return (
     <div className="not-prose flex flex-col gap-8">
-      <ul className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[0.8rem] text-foreground/65" aria-label="Key">
+      <ul className="m-0 flex list-none flex-wrap items-center gap-x-5 gap-y-2 p-0 text-[0.8rem] text-foreground/65 [&>li]:m-0 [&>li]:p-0 [&>li]:before:content-none" aria-label="Key">
         <li className="flex items-center gap-2">
           <span aria-hidden className="h-2 w-2 bg-gilt" /> 1560 text
         </li>
@@ -44,7 +44,7 @@ export function GenevaIndex({ books }: { books: GenevaBookCoverage[] }) {
                 Text {withText} of {b.chapters} chapters · Notes {withNotes} of {b.chapters}
               </p>
             </div>
-            <ol className="grid grid-cols-6 gap-1.5 sm:grid-cols-10">
+            <ol className="m-0 grid list-none grid-cols-6 gap-1.5 p-0 sm:grid-cols-10 [&>li]:m-0 [&>li]:p-0 [&>li]:before:content-none">
               {b.covered.map((c) => (
                 <li key={c.chapter}>
                   <Link
