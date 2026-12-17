@@ -1646,7 +1646,7 @@
       "kind": "note",
       "ref": "gn.14.1",
       "anchor": "Shinár",
-      "text": "That is, of Babylon: by Kings here meaning them, that were gouernours of cities.",
+      "text": "That is, of Babilon: by Kings here meaning them, that were gouernors of cities.",
       "source": "geneva-notes"
     },
     {
@@ -1654,7 +1654,7 @@
       "kind": "note",
       "ref": "gn.14.1",
       "anchor": "the nacions",
-      "text": "Of a people gathered of diuers coūtries.",
+      "text": "Of a people gathered of diuers countries.",
       "source": "geneva-notes"
     },
     {
@@ -1690,10 +1690,10 @@
       "source": "geneva-notes"
     },
     {
-      "id": "geneva-notes:gn.14.14:g",
+      "id": "geneva-notes:gn.14.13:g",
       "kind": "note",
-      "ref": "gn.14.14",
-      "anchor": "broght forthe of them that were borne",
+      "ref": "gn.14.13",
+      "anchor": "confederat with Abrám",
       "text": "God moued them to ioyne with Abrám, and preserued him frō their idolatrie and superstitions.",
       "source": "geneva-notes"
     },
@@ -1702,7 +1702,7 @@
       "kind": "note",
       "ref": "gn.14.18",
       "anchor": "broght forthe bread and wine",
-      "text": "For Abrám and his soldiers refreshing, & not to offer sacrifice.",
+      "text": "For Abrám and his soldiors refection, & not to offer sacrifice.",
       "source": "geneva-notes"
     },
     {
@@ -1710,7 +1710,7 @@
       "kind": "note",
       "ref": "gn.14.19",
       "anchor": "blessed him",
-      "text": "In that Melchi-zedek fed Abrám, he declared him selfe to represent a King: & in ÿ he blessed him, the high Priest.",
+      "text": "In that Melchi-zedek fed Abrám, he declared him selfe to represent a King: & in that he blessed him, the high Priest.",
       "source": "geneva-notes"
     },
     {
@@ -1718,7 +1718,7 @@
       "kind": "note",
       "ref": "gn.14.24",
       "anchor": "the yong men haue eaten",
-      "text": "He wolde not ÿ his liberalitie shulde be hurtful to others.",
+      "text": "He wolde not that his liberalitie shulde be hurtful vnto others.",
       "source": "geneva-notes"
     },
     {
@@ -1773,7 +1773,7 @@
       "kind": "note",
       "ref": "gn.14.5",
       "anchor": "Shaueh Kiriatháim",
-      "text": "Or, the plaine.",
+      "text": "Or, plaine.",
       "source": "geneva-notes"
     },
     {
@@ -1797,7 +1797,47 @@
       "kind": "note",
       "ref": "gn.14.23",
       "anchor": "so muche as a threde or shoulachet",
-      "text": "Ebr. If I take from thee a threde.",
+      "text": "Ebr. If I take from thee a threde &c. read 1.Sam.14,44.",
+      "source": "geneva-notes"
+    },
+    {
+      "id": "geneva-notes:gn.14.3:or",
+      "kind": "note",
+      "ref": "gn.14.3",
+      "anchor": "Siddím",
+      "text": "Or, of the labored fieldes.",
+      "source": "geneva-notes"
+    },
+    {
+      "id": "geneva-notes:gn.14.7:or",
+      "kind": "note",
+      "ref": "gn.14.7",
+      "anchor": "smote all ye countrie",
+      "text": "Or, afflicted.",
+      "source": "geneva-notes"
+    },
+    {
+      "id": "geneva-notes:gn.14.10:or",
+      "kind": "note",
+      "ref": "gn.14.10",
+      "anchor": "fled & fel there",
+      "text": "Or, were discomfited.",
+      "source": "geneva-notes"
+    },
+    {
+      "id": "geneva-notes:gn.14.14:or",
+      "kind": "note",
+      "ref": "gn.14.14",
+      "anchor": "he broght forthe",
+      "text": "Or, armed.",
+      "source": "geneva-notes"
+    },
+    {
+      "id": "geneva-notes:gn.14.21:ebr",
+      "kind": "note",
+      "ref": "gn.14.21",
+      "anchor": "the personnes",
+      "text": "Ebr. soules.",
       "source": "geneva-notes"
     },
     {
