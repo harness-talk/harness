@@ -72,6 +72,25 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                 ) : null}
               </p>
             ) : null}
+            {result.expanded?.length ? (
+              <ul className="flex flex-col gap-1 font-mono text-xs text-foreground/60">
+                {result.expanded.map((e) => (
+                  <li key={e.word}>
+                    {e.via === "spelling" ? (
+                      <>
+                        {`“${e.word}”`} is not in the text — searched the nearest spelling,{" "}
+                        <span className="text-foreground">{e.as.join(", ")}</span>
+                      </>
+                    ) : (
+                      <>
+                        {`“${e.word}”`} is a modern word — also searched the 1611 wording:{" "}
+                        <span className="text-foreground">{e.as.join(" · ")}</span>
+                      </>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            ) : null}
           </div>
 
           {result.hits.length === 0 ? (
