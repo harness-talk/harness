@@ -111,7 +111,7 @@
         },
         "additionalProperties": false
       },
-      "returns": "{query, mode: 'reference'|'phrase'|'terms'|'idea'|'common', total, hits: Verse[] with score + matched: string[] (which query words the verse carries), words: string[] (content words sought), unmatched: string[] (words absent from the text in any spelling), limit, offset}. mode 'common' = every word typed is too frequent to rank (his, unto, the); the text was scanned directly and hits are in canonical order.",
+      "returns": "{query, mode: 'reference'|'phrase'|'terms'|'idea'|'common', total, hits: Verse[] with score + matched: string[] (which query words the verse carries), words: string[] (content words sought), unmatched: string[] (words absent from the text in any spelling, with no listed 1611 wording), expanded: [{word, as: string[], via: 'spelling'|'wording'}] (words searched by another form: a near spelling when the word is not in the text, e.g. shepard → shepheard; or the 1611 wording for a modern word, e.g. favoritism → 'respect of persons', 'partiality' — always report these to the user), limit, offset}. mode 'common' = every word typed is too frequent to rank (his, unto, the); the text was scanned directly and hits are in canonical order.",
       "example": {
         "input": {
           "q": "who is God's friend",
