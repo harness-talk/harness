@@ -11,6 +11,7 @@ import { Marginalia } from "@/components/reader/marginalia";
 import { ChapterNav } from "@/components/reader/chapter-nav";
 import { FacsimileViewer } from "@/components/reader/facsimile-viewer";
 import { DedicationOpening } from "@/components/reader/dedication-opening";
+import { VerseJump } from "@/components/reader/verse-jump";
 import { leafForChapter, facsimileInfo } from "@/lib/bible/facsimile";
 import { OriginalsToggle } from "@/components/reader/originals-toggle";
 import { originalsAvailable, originalVersesFor, originalSourceFor, originalChapterCount, type OriginalVersePayload } from "@/lib/bible/originals";
@@ -190,6 +191,8 @@ export default async function ChapterPage({ params }: { params: Params }) {
               ) : null}
             </div>
           </header>
+
+          <VerseJump verses={p.verses.map((v) => v.verse)} />
 
           <VerseReader
             verses={p.verses}
