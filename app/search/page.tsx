@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { search } from "@/lib/bible/search";
+import { suggest } from "@/lib/bible/suggest";
 import { searchDocs } from "@/lib/docs/search";
 import { SITE_URL } from "@/lib/bible/sources";
 import { SearchForm } from "@/components/search/search-form";
@@ -20,6 +21,8 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const result = q.trim() ? search(q, { limit, offset: (pageN - 1) * limit }) : null;
   // Documentation is a separate layer: searched only on the first page, and only for word queries.
   const docs = result && pageN === 1 && result.mode !== "reference" ? searchDocs(q, { limit: 5 }) : null;
+  // A fragment ("w", "righteo") is not a word in the text; offer the words it begins.
+  const fallback = result && result.total === 0 ? suggest(q, 24) : null;
 
   return (
     <main className="mx-auto w-full max-w-4xl px-5 py-12 md:px-8 md:py-16">
@@ -50,7 +53,9 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
             <div className="flex items-baseline justify-between">
               <p className="font-mono text-xs text-foreground/60">
                 {result.total.toLocaleString("en-US")} {result.total === 1 ? "verse" : "verses"} ·{" "}
-                {result.mode === "reference"
+                {result.total === 0
+                  ? "no verse has this as a whole word"
+                  : result.mode === "reference"
                   ? "reference"
                   : result.mode === "phrase"
                     ? "exact phrase"
@@ -94,8 +99,41 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
           </div>
 
           {result.hits.length === 0 ? (
-            <div className="mx-auto mt-8 flex max-w-xl flex-col gap-3 text-center text-foreground/70">
-              <p>No verse carries any of these words.</p>
+            <div className="mx-auto mt-8 flex max-w-2xl flex-col gap-3 text-center text-foreground/70">
+              {fallback && (fallback.words.length > 0 || fallback.books.length > 0) ? (
+                <div className="flex flex-col gap-4">
+                  <p className="text-pretty">
+                    {`No verse has “${fallback.prefix}” as a whole word. These words in the text begin with it:`}
+                  </p>
+                  <ul className="flex flex-wrap justify-center gap-2">
+                    {fallback.books.map((b) => (
+                      <li key={b.id}>
+                        <Link
+                          href={`/foundation/${b.id}/1`}
+                          className="flex items-baseline gap-2 border border-gilt/60 px-3 py-1.5 transition-colors hover:border-rubric hover:text-rubric"
+                        >
+                          <span className="font-serif">{b.name}</span>
+                          <span className="font-mono text-[0.68rem] text-foreground/50">book</span>
+                        </Link>
+                      </li>
+                    ))}
+                    {fallback.words.map((w) => (
+                      <li key={w.word}>
+                        <Link
+                          href={`/search?q=${encodeURIComponent(w.query)}`}
+                          className="flex items-baseline gap-2 border border-rule px-3 py-1.5 transition-colors hover:border-gilt hover:text-rubric"
+                        >
+                          <span className="font-serif">{w.query}</span>
+                          <span className="font-mono text-[0.68rem] text-foreground/50">{w.verses.toLocaleString("en-US")}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                  <p className="font-mono text-xs text-foreground/50">spelled as the 1611 prints them · number = verses that carry the word</p>
+                </div>
+              ) : (
+                <p>No verse carries any of these words.</p>
+              )}
               {result.unmatched.length > 0 ? (
                 <p className="text-sm text-pretty">
                   The 1611 text never uses {result.unmatched.map((w) => `“${w}”`).join(" or ")}. Try the word the text would
