@@ -47,7 +47,10 @@ export function Marginalia({
   const hasContent = args.length > 0 || notes.length > 0 || xrefs.length > 0;
 
   return (
-    <aside aria-label="Marginalia" className="flex flex-col gap-10 lg:sticky lg:top-20 lg:self-start">
+    <aside
+      aria-label="Marginalia"
+      className="flex flex-col gap-10 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:self-start lg:overflow-y-auto lg:overscroll-contain lg:pr-3"
+    >
       {/* Geneva marginal notes */}
       <section id="geneva-notes" aria-labelledby="geneva-head" className="flex scroll-mt-20 flex-col gap-3">
         <div className="flex items-baseline justify-between gap-3 border-b border-rule pb-2">
@@ -65,11 +68,23 @@ export function Marginalia({
               glosses — tap a letter in the text to jump to its note, or <em>Compare the 1560 page</em> above to check it
               against the facsimile. Notes illegible in the facsimile are omitted, never reconstructed.
             </p>
-            {args.map((a) => (
-              <p key={a.id} className="italic text-foreground/85">
-                {a.text}
-              </p>
-            ))}
+            {args.length ? (
+              <details className="group rounded-sm border border-rule/70 px-3 py-2">
+                <summary className="flex cursor-pointer list-none items-baseline justify-between gap-3 [&::-webkit-details-marker]:hidden">
+                  <span className="running-head text-gilt">The argument</span>
+                  <span className="text-[0.75rem] text-foreground/50 group-open:hidden">Read</span>
+                  <span className="hidden text-[0.75rem] text-foreground/50 group-open:inline">Close</span>
+                </summary>
+                <p className="mt-1 line-clamp-2 italic text-foreground/60 group-open:hidden">{args[0].text}</p>
+                <div className="mt-2 hidden flex-col gap-3 group-open:flex">
+                  {args.map((a) => (
+                    <p key={a.id} className="italic text-foreground/85">
+                      {a.text}
+                    </p>
+                  ))}
+                </div>
+              </details>
+            ) : null}
             {notes.length ? (
               <ol className="flex flex-col gap-2.5">
                 {notes.map((a) => {

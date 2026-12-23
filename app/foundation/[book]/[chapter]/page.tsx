@@ -10,6 +10,7 @@ import { VerseReader } from "@/components/reader/verse-reader";
 import { Marginalia } from "@/components/reader/marginalia";
 import { ChapterNav } from "@/components/reader/chapter-nav";
 import { FacsimileViewer } from "@/components/reader/facsimile-viewer";
+import { DedicationOpening } from "@/components/reader/dedication-opening";
 import { leafForChapter, facsimileInfo } from "@/lib/bible/facsimile";
 import { OriginalsToggle } from "@/components/reader/originals-toggle";
 import { originalsAvailable, originalVersesFor, originalSourceFor, originalChapterCount, type OriginalVersePayload } from "@/lib/bible/originals";
@@ -124,6 +125,7 @@ export default async function ChapterPage({ params }: { params: Params }) {
 
       <div className="mt-8 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.6fr)_minmax(18rem,1fr)] lg:gap-16">
         <article aria-labelledby="chapter-title" className="min-w-0">
+          {r.book.id === "gn" && r.chapter === 1 ? <DedicationOpening /> : null}
           <header className="flex flex-col gap-2">
             <p className="running-head">Chapter {r.chapter}</p>
             <h1 id="chapter-title" className="text-4xl font-medium md:text-5xl">
