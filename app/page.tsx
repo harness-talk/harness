@@ -11,11 +11,14 @@ import { Seek } from "@/components/home/seek";
 import { Dials, type DialBook } from "@/components/home/dials";
 import { Standard, STANDARD } from "@/components/home/standard";
 import { InstallPicker } from "@/components/agents/install-picker";
+import { GenevaMargin } from "@/components/home/geneva-margin";
+import { marginSample } from "@/lib/bible/geneva-margin";
 
 export default function HomePage() {
   const c = corpus();
   const john = versesFor(parseRef("jn.1.1"))[0];
   const ps = versesFor(parseRef("ps.119.105"))[0];
+  const margin = marginSample();
   const standardVerses = STANDARD.map((s) => versesFor(parseRef(s.ref))[0]);
   // Only what the dials need: ordinal, name, and verse count per chapter (≈1,200 integers).
   const dialBooks: DialBook[] = books().map((b) => ({ id: b.id, n: b.n, name: b.name, verseCounts: b.verseCounts }));
@@ -78,6 +81,8 @@ export default function HomePage() {
         </h2>
         <Seek origin={SITE_URL} />
       </section>
+
+      <GenevaMargin notes={margin.notes} totalNotes={margin.totalNotes} coverage={margin.coverage} />
 
       {/* Two doors, equal weight. */}
       <section aria-labelledby="doors" className="mx-auto w-full max-w-5xl px-5 pb-14 md:px-8">
