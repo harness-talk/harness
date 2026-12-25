@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+# "harness-talk" on PyPI belongs to an unrelated project, so the distribution
+# is "harnesstalk"; the import name stays harness_talk.
+[project]
+name = "harnesstalk"
+version = "0.2.0"
+description = "The King James Bible, addressed for machines: exact verses with verifiable hashes from harness.talk. Stdlib only."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "LGPL-3.0-or-later"
+dependencies = []
+keywords = ["bible", "kjv", "agents", "mcp", "scripture", "verification"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Religion",
+  "Intended Audience :: Developers",
+]
+
+[project.urls]
+Homepage = "https://harness.talk/agents"
+Source = "https://github.com/harness-talk/harness"
+Issues = "https://github.com/harness-talk/harness/issues"
+
+[tool.setuptools]
+py-modules = ["harness_talk"]

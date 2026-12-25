@@ -1,6 +1,7 @@
 {
   "name": "harness-talk",
   "version": "0.2.0",
+  "mcpName": "io.github.harness-talk/harness-talk",
   "description": "The King James Bible, addressed for machines. One command: loopback daemon, MCP server and typed clients for the harness.talk corpus.",
   "license": "LGPL-3.0-or-later",
   "type": "module",
