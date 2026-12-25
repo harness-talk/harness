@@ -19,7 +19,7 @@ The export is cached at `$XDG_CACHE_HOME/harness-talk` (or `~/.cache/harness-tal
 
 ```sh
 npm i harness-talk               # or: pnpm add / bun add
-pip install harness-talk         # Python twin (stdlib only)
+pip install harnesstalk          # Python twin (stdlib only) — then: from harness_talk import Harness
 ```
 
 Or vendor it — each file is self-contained:
@@ -91,7 +91,7 @@ root = published at /.well-known/harness.json    and printed by harnessd on boot
 { "mcpServers": { "harness-talk": { "command": "npx", "args": ["-y", "harness-talk", "mcp"] } } }
 ```
 
-Exposes the six tools (`getVerse`, `getPassage`, `search`, `getAnnotations`, `getWords`, `resolveQuartet`) with the same JSON Schemas as `/agents/tools.json`, plus a `cite` prompt. Verse results carry `verified: true|false`.
+Exposes the eight tools (`getVerse`, `getPassage`, `search`, `searchDocs`, `getAnnotations`, `getWords`, `resolveQuartet`, `followLinks`) with the same JSON Schemas as `/agents/tools.json`, plus a `cite` prompt. Verse results carry `verified: true|false`.
 
 Env: `HARNESS_BASE_URL` (default `https://harness.talk`), `HARNESS_LOCAL=0` to skip the loopback daemon.
 

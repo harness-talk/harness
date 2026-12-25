@@ -1,0 +1,35 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.harness-talk/harness-talk",
+  "title": "harness.talk — the King James Bible for agents",
+  "description": "Exact 1611 KJV verses with hashes you can verify. Search, passages, Hebrew/Greek. No key.",
+  "websiteUrl": "https://harness.talk/agents",
+  "repository": {
+    "url": "https://github.com/harness-talk/harness",
+    "source": "github",
+    "subfolder": "packages/harness"
+  },
+  "version": "0.2.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "harness-talk",
+      "version": "0.2.0",
+      "runtimeHint": "npx",
+      "transport": { "type": "stdio" },
+      "packageArguments": [{ "type": "positional", "value": "mcp" }],
+      "environmentVariables": [
+        {
+          "name": "HARNESS_BASE_URL",
+          "description": "Corpus host. Defaults to https://harness.talk",
+          "format": "string"
+        },
+        {
+          "name": "HARNESS_LOCAL",
+          "description": "Set to 0 to skip the local loopback daemon",
+          "format": "string"
+        }
+      ]
+    }
+  ]
+}
