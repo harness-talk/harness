@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/site/json-ld";
 import { VerseReader } from "@/components/reader/verse-reader";
 import { Marginalia } from "@/components/reader/marginalia";
 import { ChapterNav } from "@/components/reader/chapter-nav";
+import { ChapterBar } from "@/components/reader/chapter-bar";
 import { FacsimileViewer } from "@/components/reader/facsimile-viewer";
 import { DedicationOpening } from "@/components/reader/dedication-opening";
 import { VerseJump } from "@/components/reader/verse-jump";
@@ -123,6 +124,14 @@ export default async function ChapterPage({ params }: { params: Params }) {
           <span className="text-foreground/50">{p.quartet}</span>
         </p>
       </div>
+      <ChapterBar
+        prev={p.prev}
+        next={p.next}
+        bookId={r.book.id}
+        bookName={r.book.name}
+        chapter={r.chapter}
+        chapters={meta.chapters}
+      />
 
       <div className="mt-8 grid grid-cols-1 gap-12 lg:grid-cols-[minmax(0,1.6fr)_minmax(18rem,1fr)] lg:gap-16">
         <article aria-labelledby="chapter-title" className="min-w-0">
