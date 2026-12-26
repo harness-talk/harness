@@ -271,12 +271,26 @@ async function links(address, limit) {
 
 // Bound to 0.0.0.0 so every 127.x.y.z lands here on Linux, but only loopback traffic is
 // answered: a connection from or to a LAN address is refused before anything runs.
+// HARNESS_ALLOW=tailnet additionally admits Tailscale peers (100.64.0.0/10, fd7a:115c:a1e0::/48).
+// It is opt-in and never opens the daemon to a LAN or the public internet.
 const isLoopback = (a = "") => /^(::ffff:)?127\./.test(a) || a === "::1";
+const isTailnet = (a = "") => {
+  const v4 = a.replace(/^::ffff:/, "").match(/^100\.(\d+)\.\d+\.\d+$/);
+  if (v4) return Number(v4[1]) >= 64 && Number(v4[1]) <= 127;
+  return /^fd7a:115c:a1e0:/i.test(a);
+};
+const ALLOW_TAILNET = (process.env.HARNESS_ALLOW || "").split(",").map((s) => s.trim()).includes("tailnet");
+const admitted = (remote, local) =>
+  (isLoopback(remote) && isLoopback(local)) || (ALLOW_TAILNET && isTailnet(remote) && isTailnet(local));
 
 const server = http.createServer(async (req, res) => {
-  if (!isLoopback(req.socket.remoteAddress) || !isLoopback(req.socket.localAddress)) {
+  if (!admitted(req.socket.remoteAddress, req.socket.localAddress)) {
     res.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" });
-    return res.end("harnessd answers loopback (127.*) connections only.\n");
+    return res.end(
+      ALLOW_TAILNET
+        ? "harnessd answers loopback (127.*) and tailnet (100.64.0.0/10) connections only.\n"
+        : "harnessd answers loopback (127.*) connections only. To serve your tailnet, restart with HARNESS_ALLOW=tailnet.\n",
+    );
   }
   try {
     await handle(req, res);
@@ -292,6 +306,8 @@ async function handle(req, res) {
   const url = new URL(req.url, "http://x");
   let dest = url.searchParams.get("q") || req.socket.localAddress || "";
   dest = dest.replace(/^::ffff:/, "");
+  // A tailnet peer connects to the host's 100.x address, which is not a quartet: start from the index.
+  if (!/^127\./.test(dest)) dest = "127.0.0.1";
   let wantLinks = false;
   if (url.pathname.length > 1) {
     // Path forms: /127.43.3.16, /127.43.3.16-21, /-21 (span from the connected address), /links
@@ -337,6 +353,9 @@ server.listen(PORT, HOST, () => {
   console.log(`merkle    ${corpus.merkleRoot}`);
   console.log(`listening ${HOST}:${PORT}  →  127.{book}.{chapter}.{verse}:${PORT}`);
   console.log(`try       curl 127.43.3.16:${PORT}`);
+  if (ALLOW_TAILNET) {
+    console.log(`tailnet   peers may read: curl <this-host-100.x>:${PORT}/127.43.3.16`);
+  }
   if (platform === "darwin" || platform.endsWith("bsd")) {
     console.log("");
     console.log(`note      ${platform} only brings up 127.0.0.1 by default. To reach the full fabric, alias the addresses you need:`);
