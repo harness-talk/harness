@@ -7,12 +7,12 @@
 // socket.localAddress. No kernel module, no GNU component — a plain userspace
 // service any process on the host can reach with a socket.
 //
-//   curl 127.43.3.16:1611                         → John 3:16 (text/plain)
+//   curl 127.24.33.3:1611                         → Jeremiah 33:3 (text/plain)
 //   curl -H 'Accept: application/json' 127.19.23.1:1611   → Psalm 23:1 (JSON, same shape as harness.talk /api/v1/resolve)
-//   curl 127.43.3.16:1611/-21                     → John 3:16-21 (span, one Merkle root)
-//   curl 127.0.0.1:1611/127.43.3.16-4.2           → John 3:16-4:2 (span across chapters)
-//   curl 127.43.3.0:1611                          → John 3 (whole chapter)
-//   curl 127.43.0.0:1611                          → John (book metadata)
+//   curl 127.24.33.3:1611/-8                      → Jeremiah 33:3-8 (span, one Merkle root)
+//   curl 127.0.0.1:1611/127.24.33.3-34.2          → Jeremiah 33:3-34:2 (span across chapters)
+//   curl 127.24.33.0:1611                         → Jeremiah 33 (whole chapter)
+//   curl 127.24.0.0:1611                          → Jeremiah (book metadata)
 //   curl 127.0.0.1:1611                           → index / health
 //   curl 127.1.3.15:1611/links                    → Genesis 3:15's cross references as addresses, hash-checked locally
 //
@@ -119,7 +119,7 @@ function problem(code, status, detail, extra = {}) {
 
 const SPAN_MAX = 500;
 
-// Spans: 127.43.3.16-21 (same chapter) or 127.43.3.16-4.2 (across chapters). One Merkle root
+// Spans: 127.24.33.3-8 (same chapter) or 127.24.33.3-34.2 (across chapters). One Merkle root
 // over the span's verse hashes, the same root harness.talk returns for the same address.
 function resolveSpan(address) {
   const m = /^127\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})-(?:(\d{1,3})\.)?(\d{1,3})$/.exec(address);
@@ -271,12 +271,26 @@ async function links(address, limit) {
 
 // Bound to 0.0.0.0 so every 127.x.y.z lands here on Linux, but only loopback traffic is
 // answered: a connection from or to a LAN address is refused before anything runs.
+// HARNESS_ALLOW=tailnet additionally admits Tailscale peers (100.64.0.0/10, fd7a:115c:a1e0::/48).
+// It is opt-in and never opens the daemon to a LAN or the public internet.
 const isLoopback = (a = "") => /^(::ffff:)?127\./.test(a) || a === "::1";
+const isTailnet = (a = "") => {
+  const v4 = a.replace(/^::ffff:/, "").match(/^100\.(\d+)\.\d+\.\d+$/);
+  if (v4) return Number(v4[1]) >= 64 && Number(v4[1]) <= 127;
+  return /^fd7a:115c:a1e0:/i.test(a);
+};
+const ALLOW_TAILNET = (process.env.HARNESS_ALLOW || "").split(",").map((s) => s.trim()).includes("tailnet");
+const admitted = (remote, local) =>
+  (isLoopback(remote) && isLoopback(local)) || (ALLOW_TAILNET && isTailnet(remote) && isTailnet(local));
 
 const server = http.createServer(async (req, res) => {
-  if (!isLoopback(req.socket.remoteAddress) || !isLoopback(req.socket.localAddress)) {
+  if (!admitted(req.socket.remoteAddress, req.socket.localAddress)) {
     res.writeHead(403, { "Content-Type": "text/plain; charset=utf-8" });
-    return res.end("harnessd answers loopback (127.*) connections only.\n");
+    return res.end(
+      ALLOW_TAILNET
+        ? "harnessd answers loopback (127.*) and tailnet (100.64.0.0/10) connections only.\n"
+        : "harnessd answers loopback (127.*) connections only. To serve your tailnet, restart with HARNESS_ALLOW=tailnet.\n",
+    );
   }
   try {
     await handle(req, res);
@@ -292,9 +306,11 @@ async function handle(req, res) {
   const url = new URL(req.url, "http://x");
   let dest = url.searchParams.get("q") || req.socket.localAddress || "";
   dest = dest.replace(/^::ffff:/, "");
+  // A tailnet peer connects to the host's 100.x address, which is not a quartet: start from the index.
+  if (!/^127\./.test(dest)) dest = "127.0.0.1";
   let wantLinks = false;
   if (url.pathname.length > 1) {
-    // Path forms: /127.43.3.16, /127.43.3.16-21, /-21 (span from the connected address), /links
+    // Path forms: /127.24.33.3, /127.24.33.3-8, /-8 (span from the connected address), /links
     const parts = url.pathname.slice(1).split("/").filter(Boolean);
     if (/^127\.\d+\.\d+\.\d+(-(\d+\.)?\d+)?$/.test(parts[0] ?? "")) dest = parts.shift();
     else if (/^-(\d+\.)?\d+$/.test(parts[0] ?? "")) dest += parts.shift();
@@ -336,15 +352,18 @@ server.listen(PORT, HOST, () => {
   console.log(`harnessd  ${corpus.verses.length.toLocaleString()} verses · ${corpus.books.size} books · source ${corpus.source}`);
   console.log(`merkle    ${corpus.merkleRoot}`);
   console.log(`listening ${HOST}:${PORT}  →  127.{book}.{chapter}.{verse}:${PORT}`);
-  console.log(`try       curl 127.43.3.16:${PORT}`);
+  console.log(`try       curl 127.24.33.3:${PORT}`);
+  if (ALLOW_TAILNET) {
+    console.log(`tailnet   peers may read: curl <this-host-100.x>:${PORT}/127.24.33.3`);
+  }
   if (platform === "darwin" || platform.endsWith("bsd")) {
     console.log("");
     console.log(`note      ${platform} only brings up 127.0.0.1 by default. To reach the full fabric, alias the addresses you need:`);
-    console.log(`          npx harness-talk alias jn 3:16      # one verse  (jn 3 = chapter, jn = book)`);
-    console.log(`          or use the path form: curl 127.0.0.1:${PORT}/127.43.3.16`);
+    console.log(`          npx harness-talk alias jr 33:3      # one verse  (jr 33 = chapter, jr = book)`);
+    console.log(`          or use the path form: curl 127.0.0.1:${PORT}/127.24.33.3`);
   } else if (platform === "win32") {
     console.log("");
-    console.log(`note      on Windows run harnessd inside WSL2, or use the path form: curl 127.0.0.1:${PORT}/127.43.3.16`);
+    console.log(`note      on Windows run harnessd inside WSL2, or use the path form: curl 127.0.0.1:${PORT}/127.24.33.3`);
   }
 });
 

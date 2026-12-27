@@ -70,5 +70,7 @@ for (const [name, buf] of Object.entries(files)) {
   manifest.files[name] = { bytes: buf.length, sha256: sha(buf) };
 }
 writeFileSync(join(OUT, "manifest.json"), JSON.stringify(manifest, null, 2));
+// Running the daemon from a git clone reads this copy; keep it identical to the published export.
+writeFileSync(join(ROOT, "packages", "harness", "data", "kjv.jsonl.gz"), gz);
 for (const [name, info] of Object.entries(manifest.files)) console.log(`${name}  ${(info.bytes / 1024).toFixed(0)} KB  ${info.sha256.slice(0, 16)}…`);
 console.log("merkle", corpus.merkleRoot);

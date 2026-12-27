@@ -10,13 +10,13 @@ pip install harnesstalk
 from harness_talk import Harness, verify
 
 h = Harness()                       # base_url defaults to https://harness.talk
-v = h.getVerse(ref="John 3:16")
+v = h.getVerse(ref="Jeremiah 33:3")
 print(v["text"], v["source"])       # exact text, "kjv-1611"
 assert verify(v)                    # recomputed locally, never trusted
 
 h.getPassage(ref="ps.23")
 h.search(q='"in the beginning"', limit=5)
-h.resolveQuartet(quartet="127.43.3.16")   # tries the loopback daemon on :1611 first
+h.resolveQuartet(quartet="127.24.33.3")   # tries the loopback daemon on :1611 first
 ```
 
 Errors raise `HarnessError` with `.code`, `.status` and the full RFC 9457 `.problem` body.

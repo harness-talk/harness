@@ -12,5 +12,8 @@ __pycache__/
 .cache/
 .DS_Store
 
+# facsimile PDFs belong in public/exports/, never loose at the repo root
+/*.pdf
+
 # local OCR drafts of the 1560 (unreviewed, never served)
 data/geneva-1560/_staging/**/local-leaf-*.json
