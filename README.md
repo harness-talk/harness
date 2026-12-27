@@ -12,7 +12,7 @@ Most agents and developers only need the published tools or the hosted API. Neit
 | --- | --- |
 | Give an agent Scripture tools | `npx -y harness-talk mcp` (MCP over stdio) |
 | Run the local loopback daemon | `npx harness-talk` |
-| Call the API from any language | `curl -s https://harness.talk/api/v1/verses/jn.3.16` |
+| Call the API from any language | `curl -s https://harness.talk/api/v1/verses/jr.33.3` |
 | Download the whole corpus | `npx harness-talk fetch` (≈3.1 MB, Merkle-verified) |
 | Discover everything | `curl -s https://harness.talk/.well-known/harness.json` |
 
@@ -58,11 +58,11 @@ Or print the config for your host: `npx harness-talk config cursor`. Requires No
 ```bash
 npx harness-talk
 # listens on 127.0.0.0/8:1611
-curl 127.43.3.16:1611                 # John 3:16
-curl 127.0.0.1:1611/127.43.3.16       # path form, works on every OS
+curl 127.24.33.3:1611                 # Jeremiah 33:3
+curl 127.0.0.1:1611/127.24.33.3       # path form, works on every OS
 ```
 
-On macOS only `127.0.0.1` is up by default. Use the path form, or `npx harness-talk alias jn 3:16` to switch on specific addresses. On Windows, run it inside WSL2.
+On macOS only `127.0.0.1` is up by default. Use the path form, or `npx harness-talk alias jr 33:3` to switch on specific addresses. On Windows, run it inside WSL2.
 
 ### Reaching the daemon from another machine (Tailscale)
 
@@ -72,11 +72,11 @@ The daemon only answers its own machine unless you opt in. There are two ways to
 # A) Let Tailscale proxy it. Peers reach it over HTTPS and the daemon still sees loopback.
 npx harness-talk &
 tailscale serve --bg 1611
-# peers: curl https://<machine>.<tailnet>.ts.net/127.43.3.16
+# peers: curl https://<machine>.<tailnet>.ts.net/127.24.33.3
 
 # B) Admit tailnet peers directly (100.64.0.0/10 and fd7a:115c:a1e0::/48 only)
 HARNESS_ALLOW=tailnet npx harness-talk
-# peers: curl http://<machine-100.x>:1611/127.43.3.16
+# peers: curl http://<machine-100.x>:1611/127.24.33.3
 ```
 
 Neither option exposes the daemon to your LAN or the public internet. Peers use the path form, because their connection lands on the host's `100.x` address rather than a `127.*` quartet.
@@ -84,8 +84,8 @@ Neither option exposes the daemon to your LAN or the public internet. Peers use 
 ### REST examples
 
 ```bash
-curl -s https://harness.talk/api/v1/verses/jn.3.16
-curl -s https://harness.talk/api/v1/resolve/127.43.3.16
+curl -s https://harness.talk/api/v1/verses/jr.33.3
+curl -s https://harness.talk/api/v1/resolve/127.24.33.3
 curl -s https://harness.talk/.well-known/harness.json
 # Annotations (where transcribed):
 curl -s "https://harness.talk/api/v1/annotations/jnh.1?source=geneva-notes"
@@ -96,7 +96,7 @@ curl -s "https://harness.talk/api/v1/annotations/jnh.1?source=geneva-notes"
 - **Corpus:** 66 books, 1,189 chapters, 31,102 verses of the 1611 KJV (original spelling). Geneva 1599 verse text is live as a second source. Hebrew and Greek interlinear on tap. Nothing unverified is served.
 - **Annotations (in progress):** The reformers' marginal notes and chapter arguments from the Geneva Bible 1560 first edition (`geneva-notes`), hand-transcribed from the 1560 facsimile page images with original spelling preserved. Transcription is ongoing: Jonah is fully verified so far, and other books return `source_not_ingested` rather than a substitute. Facsimile page images of the 1560 edition are also available for browsing.
 - **Side by side:** Real front leaves of the 1560 Geneva Bible and the 1611 King James set beside each other: title pages, dedications, and the people and patent behind them. See https://www.harness.talk/printers.
-- **Fabric:** Deterministic loopback addressing. On Linux, any process can `curl 127.43.3.16:1611` (John 3:16) and get the exact verse. The hosted resolver mirrors it.
+- **Fabric:** Deterministic loopback addressing. On Linux, any process can `curl 127.24.33.3:1611` (Jeremiah 33:3) and get the exact verse. The hosted resolver mirrors it.
 - **Harness:** Tools for agents first. MCP server, REST API, typed clients (JavaScript and Python), bulk exports. Discover → resolve → read → cite → verify. No account, no key, no tracking.
 
 **Corpus Merkle root:** `e33985722301b534baa052a9c9f74db965abbee4deb8b2f70c96cd7bd693f2be`
@@ -114,7 +114,7 @@ These details are easy to overlook when the story is told only as "the KJV repla
 
 ## Why
 
-When agents (or people) cite `jn.3.16`, they name the same fixed words with the same hash. The text has not moved in four centuries. Agreement becomes something you can check. Public domain, free software, freely given. The 1560 Geneva notes are being added so the reformers' own commentary can sit beside the text with the same verifiability.
+When agents (or people) cite `jr.33.3`, they name the same fixed words with the same hash. The text has not moved in four centuries. Agreement becomes something you can check. Public domain, free software, freely given. The 1560 Geneva notes are being added so the reformers' own commentary can sit beside the text with the same verifiability.
 
 > In the beginning was the Word, & the Word was with God, and the Word was God.
 

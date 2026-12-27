@@ -40,7 +40,7 @@ import { createClient } from "harness-talk";
 
 const h = createClient(); // baseUrl defaults to https://harness.talk
 
-const v = await h.getVerse({ ref: "John 3:16" });
+const v = await h.getVerse({ ref: "Jeremiah 33:3" });
 v.text;                      // exact KJV text, byte-for-byte from the ingested edition
 v.source;                    // "kjv-1611"
 v.sha256;                    // leaf hash
@@ -48,7 +48,7 @@ await h.verify(v);           // true — recomputed locally, never trusted
 
 const ch = await h.getPassage({ ref: "ps.23" });
 const hits = await h.search({ q: "\"in the beginning\"", limit: 5 });
-const q = await h.resolveQuartet({ quartet: "127.43.3.16" }); // tries 127.43.3.16:1611 locally first
+const q = await h.resolveQuartet({ quartet: "127.24.33.3" }); // tries 127.24.33.3:1611 locally first
 const notes = await h.getAnnotations({ ref: "gn.3", source: "geneva-notes" }); // 501 source_not_ingested until verified data lands
 ```
 
@@ -60,16 +60,16 @@ Errors are `HarnessError` with `.code` (`book_unknown`, `verse_out_of_range`, `s
 from harness_talk import Harness, verify
 
 h = Harness()
-v = h.getVerse(ref="jn.3.16")
+v = h.getVerse(ref="jr.33.3")
 assert verify(v)
 ```
 
 ## Reference grammar
 
 ```
-ref      := book "." chapter [ "." verse [ "-" verse ] ]        jn.3.16   jn.3.16-18   ps.23
-         |  BookName [ " " ] chapter [ ":" verse [ "-" verse ] ] John 3:16   "1 John 5:7"   Ps 23
-quartet  := "127." book-ordinal "." chapter "." verse            127.43.3.16
+ref      := book "." chapter [ "." verse [ "-" verse ] ]        jr.33.3   jr.33.3-5   ps.23
+         |  BookName [ " " ] chapter [ ":" verse [ "-" verse ] ] Jeremiah 33:3   "1 John 5:7"   Ps 23
+quartet  := "127." book-ordinal "." chapter "." verse            127.24.33.3
             verse 0 = whole chapter · chapter 0 and verse 0 = book · 127.0.0.1 = index
 ```
 
@@ -102,14 +102,14 @@ Linux routes all of `127.0.0.0/8` to `lo`. `harnessd` binds one listener on port
 ```sh
 npx harness-talk                                       # or, from source: node daemon/harnessd.mjs with HARNESS_EXPORT set
 
-curl 127.43.3.16:1611                                  # John 3:16, text/plain
+curl 127.24.33.3:1611                                  # Jeremiah 33:3, text/plain
 curl -H 'Accept: application/json' 127.19.23.1:1611    # Psalm 23:1, same JSON as the hosted resolver
-curl 127.43.3.0:1611                                   # John 3, whole chapter
+curl 127.24.33.0:1611                                   # Jeremiah 33, whole chapter
 curl 127.0.0.1:1611                                    # index + merkle root
 printf 'GET / HTTP/1.0\r\n\r\n' | nc 127.1.1.1 1611    # Genesis 1:1 from a shell, no curl
 ```
 
-What it is: a userspace service on the kernel's loopback interface. What it is not: a kernel module or a GNU component. macOS/BSD bring up only `127.0.0.1` by default — alias addresses with `sudo ifconfig lo0 alias 127.43.3.16 up`, or use the path form `curl 127.0.0.1:1611/127.43.3.16`. Windows: WSL2.
+What it is: a userspace service on the kernel's loopback interface. What it is not: a kernel module or a GNU component. macOS/BSD bring up only `127.0.0.1` by default — alias addresses with `sudo ifconfig lo0 alias 127.24.33.3 up`, or use the path form `curl 127.0.0.1:1611/127.24.33.3`. Windows: WSL2.
 
 Responses carry `ETag` (the verse hash), `Cache-Control: immutable`, and `X-Harness-Address`. Unmapped quartets return `application/problem+json`.
 

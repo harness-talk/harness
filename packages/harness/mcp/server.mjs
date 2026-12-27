@@ -33,7 +33,7 @@ const PROMPTS = [
   {
     name: "cite",
     description: "Quote a passage exactly with its reference, source id, and hash so the citation is verifiable.",
-    arguments: [{ name: "ref", description: "Reference, e.g. jn.3.16 or John 3:16-18", required: true }],
+    arguments: [{ name: "ref", description: "Reference, e.g. jr.33.3 or Jeremiah 33:3-5", required: true }],
   },
 ];
 
@@ -100,7 +100,7 @@ async function handle(msg) {
       case "prompts/get": {
         const { name, arguments: args } = params || {};
         if (name !== "cite") return err(id, -32602, `Unknown prompt ${name}`);
-        const ref = args?.ref || "jn.3.16";
+        const ref = args?.ref || "jr.33.3";
         const data = await client.getVerse({ ref });
         const lines = data.verses.map((v) => `${v.display} — “${v.text}” [${v.source} · sha256 ${v.sha256.slice(0, 12)}…]`);
         return ok(id, {

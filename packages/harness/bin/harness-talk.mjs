@@ -7,7 +7,7 @@
 //   npx harness-talk config <host>  print the MCP config for claude-desktop | claude-code | cursor | windsurf
 //   npx harness-talk fetch        download + verify the corpus export without starting anything
 //   npx harness-talk verify       recompute the Merkle root of the cached export
-//   npx harness-talk alias jn 3   macOS/BSD: bring up 127.43.3.* on lo0 (unalias to undo, --print for a dry run)
+//   npx harness-talk alias jr 33   macOS/BSD: bring up 127.24.33.* on lo0 (unalias to undo, --print for a dry run)
 //
 // Zero dependencies. Node 20+. Nothing here writes outside the cache directory, and nothing
 // is served whose Merkle root does not match the one published at /.well-known/harness.json.
@@ -168,7 +168,7 @@ function findBook(books, q) {
   return prefix.length === 1 ? prefix[0] : null;
 }
 
-/** `jn` → whole book, `jn 3` → chapter, `jn 3:16` → one verse. Containers (127.b.0.0, 127.b.c.0) come along. */
+/** `jr` → whole book, `jr 33` → chapter, `jr 33:3` → one verse. Containers (127.b.0.0, 127.b.c.0) come along. */
 function addressesFor(args) {
   const positional = args.filter((a) => !a.startsWith("--"));
   if (!positional.length) return null;
@@ -209,13 +209,13 @@ async function aliasCommand(remove) {
   const needsAlias = platform === "darwin" || platform.endsWith("bsd");
   if (!rest.some((a) => !a.startsWith("--"))) {
     log(`usage: harness-talk ${verb} <book> [chapter[:verse]] [--print]
-  harness-talk ${verb} jn 3:16    one verse
-  harness-talk ${verb} jn 3       a whole chapter
+  harness-talk ${verb} jr 33:3    one verse
+  harness-talk ${verb} jr 33       a whole chapter
   harness-talk ${verb} jn         a whole book`);
     process.exit(1);
   }
   if (platform === "win32") {
-    log("harness-talk: Windows already answers on all of 127.0.0.0/8. Run the daemon inside WSL2, or use the path form: curl 127.0.0.1:1611/127.43.3.16");
+    log("harness-talk: Windows already answers on all of 127.0.0.0/8. Run the daemon inside WSL2, or use the path form: curl 127.0.0.1:1611/127.24.33.3");
     return;
   }
   if (!needsAlias && !printOnly) {
@@ -296,8 +296,8 @@ switch (cmd) {
   npx harness-talk config <host> MCP config for claude-desktop | claude-code | cursor | windsurf
   npx harness-talk fetch         download and verify the corpus export
   npx harness-talk verify        recompute the Merkle root of the cached export
-  npx harness-talk alias jn 3    macOS: switch on the 127.* addresses for a verse, chapter or book
-  npx harness-talk unalias jn 3  undo it (add --print to either to only show the commands)
+  npx harness-talk alias jr 33    macOS: switch on the 127.* addresses for a verse, chapter or book
+  npx harness-talk unalias jr 33  undo it (add --print to either to only show the commands)
 
   export: ${EXPORT}
   site:   ${SITE}
